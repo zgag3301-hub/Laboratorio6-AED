@@ -23,8 +23,7 @@ public class Huffman {
 	}
 
 	public static BinaryTree<Character> constructHuffmanTree(Map<Character, Integer> charCounts) {
-		if (charCounts == null || charCounts.isEmpty())
-			return new LinkedBinaryTree<>();
+		if (charCounts == null || charCounts.isEmpty()) return new LinkedBinaryTree<>();
 		PriorityQueue<Integer, BinaryTree<Character>> Q = new HeapPriorityQueue<>(); // Frecuencia como prioridad
 		for (Entry<Character, Integer> e : charCounts.entries()) { // Para cada caracter se añade un árbol con dicho caracter a la queue con su prioridad
 			BinaryTree<Character> tree = new LinkedBinaryTree<>();
@@ -35,7 +34,7 @@ public class Huffman {
 		while (Q.size() > 1) { // Mientras haya más de un árbol
 			Entry<Integer, BinaryTree<Character>> left = Q.dequeue(); // Tomamos los dos caracteres (eventualmente árboles) con menos repetición (más prioridad)
 			Entry<Integer, BinaryTree<Character>> right = Q.dequeue();
-			Q.enqueue(left.getKey() + right.getKey(), joinTrees(null, left.getValue(), right.getValue())); //Y juntamos los árboles
+			Q.enqueue(left.getKey() + right.getKey(), joinTrees(' ', left.getValue(), right.getValue())); //Y juntamos los árboles
 		}
 		return Q.first().getValue(); //Devolvemos el único árbol que queda
 	}
@@ -113,7 +112,7 @@ public class Huffman {
 			return decode(encodedText, decodificado + cursor.element(), huffmanTree, i, huffmanTree.root());
 		}
 		if (i == encodedText.length()) return decodificado; // Cuando se ha acabado de leer el código se devuelve la palabra
-			
+
 		char c = encodedText.charAt(i);
 		if (c == '0') { // Si es 0 se va para la izquierda y se lee el siguiente movimiento (el siguiente número)
 			return decode(encodedText, decodificado, huffmanTree, i + 1, huffmanTree.left(cursor));
