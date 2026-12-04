@@ -20,6 +20,7 @@ public class Huffman {
 		}
 		return map;
 	}
+	
 
 	public static BinaryTree<Character> constructHuffmanTree(Map<Character, Integer> charCounts) {
 		return null;
