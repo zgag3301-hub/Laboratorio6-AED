@@ -22,6 +22,7 @@ public class Huffman {
 		return map;
 	}
 
+	
 	public static BinaryTree<Character> constructHuffmanTree(Map<Character, Integer> charCounts) {
 		if (charCounts == null || charCounts.isEmpty()) return new LinkedBinaryTree<>();
 		PriorityQueue<Integer, BinaryTree<Character>> Q = new HeapPriorityQueue<>(); // Frecuencia como prioridad
